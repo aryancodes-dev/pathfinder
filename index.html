@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="icon.webp" type="image/webp" />
+<link rel="apple-touch-icon" href="icon.webp" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0B1220" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Pathfinder — Describe anything. Find your way.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app shell" id="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <button class="brand" id="brandHome" type="button" aria-label="Pathfinder home">
+        <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+        <span class="brand-text">Path<span>finder</span></span>
+      </button>
+      <label class="top-search" for="topSearch">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="topSearch" placeholder="Search any procedure, scheme or problem…" autocomplete="off" aria-label="Search any procedure, scheme or problem" />
+        <kbd>/</kbd>
+        <span class="autocomplete" id="topAuto" role="listbox"></span>
+      </label>
+      <div class="top-actions">
+        <button class="iconbtn hide-m" id="themeBtn" type="button" aria-label="Switch dark or light mode"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span id="themeLabel">Dark</span></button>
+        <button class="iconbtn hide-m" id="lowDataBtn" type="button" aria-pressed="false">Low-data: Off</button>
+        <button class="iconbtn" id="updatesBtn" type="button" aria-label="Notifications — deadlines, reminders and updates"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="count-badge" id="notifBadge" hidden></span></button>
+        <button class="iconbtn hide-m" id="helpBtn" type="button">Help · मदद</button>
+        <button class="avatar-btn" id="profileBtn" type="button" aria-label="Settings, language, backend and privacy">A</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Main navigation">
+      <button class="nav-item active" type="button" data-nav="home"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Dashboard</button>
+      <button class="nav-item" type="button" data-nav="myplans"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>My Roadmaps</button>
+      <button class="nav-item" type="button" data-nav="explore"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>Explore</button>
+      <button class="nav-item" type="button" data-nav="saved"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>Saved</button>
+      <button class="nav-item" type="button" data-nav="settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
+      <div class="side-note"><b>Describe anything.</b><br>Pathfinder understands English, Hindi, Bengali and Hinglish — even with spelling mistakes — and matches you to a verified procedure, or honestly builds an unverified guide when it has not verified one yet.</div>
+      <div class="side-note" id="sideAiMode"><b>AI mode:</b> Built-in understanding (works fully, no key needed).</div>
+      <div class="side-note" id="sideBackend"><b>Backend:</b> Not connected — data is on this device only.</div>
+    </nav>
+
+    <main>
+      <!-- HOME -->
+      <section class="view active" id="view-home">
+        <div class="card hero">
+          <p class="eyebrow" data-i18n="eyebrow">Your personal guide to getting things done</p>
+          <h1 data-i18n="heroTitle">What do you want to do today?</h1>
+          <p class="tagline" data-i18n="heroSub">Describe anything — a scheme, a certificate, a problem, in your own words and your own language. Pathfinder finds the right solution and builds your step-by-step roadmap.</p>
+          <form id="goalForm" novalidate>
+            <label for="goalInput" style="font-weight:700;display:block;margin-bottom:8px" data-i18n="goalLabel">Describe anything · कुछ भी लिखें · যেকোনো কিছু লিখুন</label>
+            <div style="position:relative">
+              <div class="goalrow">
+                <input type="text" id="goalInput" placeholder="I need financial assistance for my education…" autocomplete="off" spellcheck="true" />
+                <button class="micbtn" id="micBtn" type="button" aria-label="Speak instead of typing" title="Speak instead of typing"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
+                <button class="btn" type="submit" data-i18n="findBtn">Find my solution →</button>
+              </div>
+              <div class="autocomplete" id="goalAuto" role="listbox"></div>
+            </div>
+            <p class="note" id="voiceNote" style="margin:8px 0 0"></p>
+            <div class="err" id="goalError" role="alert"></div>
+            <div class="spellbox" id="spellBox" role="status"></div>
+          </form>
+          <div class="actions-row" style="margin-top:12px">
+            <button type="button" class="btn btn-ghost btn-small" id="dontKnowBtn">🤔 <span data-i18n="dontKnow">I don't know what I need</span></button>
+            <span class="note" style="align-self:center" id="modeNote">Built-in understanding is active — no key needed.</span>
+          </div>
+          <p class="eyebrow" style="margin-top:20px" data-i18n="quickStart">Quick start — just shortcuts, never limits</p>
+          <div class="chips" id="quickChips" aria-label="Quick start shortcuts"></div>
+          <div id="recentSearchWrap" style="margin-top:16px"></div>
+          <div class="backend-banner">
+            <span class="grow" id="backendHomeStatus">Backend not connected — roadmaps are saved on this device only. Connect your free Supabase project to sync across devices.</span>
+            <button type="button" class="btn btn-ghost btn-small" id="backendHomeBtn">Connect backend</button>
+          </div>
+        </div>
+
+        <div class="section-head"><h2 data-i18n="exploreCats">Explore categories</h2></div>
+        <div class="catgrid" id="homeCats"></div>
+
+        <div class="section-head">
+          <h2 data-i18n="continueTitle">Continue where you left off</h2>
+          <button type="button" class="linkbtn" data-nav="myplans">View all →</button>
+        </div>
+        <div id="recentList"></div>
+        <div class="empty" id="recentEmpty">
+          <p style="margin:0 0 4px;font-weight:700;color:var(--text)">No roadmaps yet</p>
+          <p style="margin:0">Describe anything above and your personalised roadmap will be saved here on this device, so you can continue anytime.</p>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <h2>How it works</h2>
+          <div class="how-steps">
+            <div class="how-step"><span class="n">1</span><b>Describe anything</b>Type or speak your goal or problem — any language, your own words.</div>
+            <div class="how-step"><span class="n">2</span><b>Answer a few questions</b>One at a time — state, district, student or not. Everything is skippable.</div>
+            <div class="how-step"><span class="n">3</span><b>Follow your roadmap</b>Tick documents and steps, ask the assistant, fix problems, finish.</div>
+          </div>
+          <div class="divider"></div>
+          <p class="note" style="margin:0">Stay safe: Pathfinder never asks for your Aadhaar number, bank details, OTP or any password. Fees are paid only inside official portals. Helplines — Cyber fraud: <b>1930</b> · Aadhaar: <b>1947</b> · Voter: <b>1950</b> · Passport: <b>1800-258-1800</b> · NSP: <b>0120-6619540</b>. <button type="button" class="linkbtn" id="helpInlineBtn" style="padding:0;min-height:0">Full help →</button></p>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="view" id="view-results">
+        <button class="btn btn-ghost btn-small" id="resultsBack" type="button">← Back</button>
+        <div style="margin-top:12px">
+          <h1 id="resultsTitle" style="font-size:1.4rem">Possible solutions</h1>
+          <p class="tagline" id="resultsSub"></p>
+          <div id="resultsList"></div>
+        </div>
+      </section>
+
+      <!-- DONT KNOW -->
+      <section class="view" id="view-dontknow">
+        <button class="btn btn-ghost btn-small" id="dkBack" type="button">← Back</button>
+        <div class="card" style="margin-top:12px">
+          <h2>I don't know what I need</h2>
+          <p class="note" style="margin-top:0">Describe your problem in plain words — fees too high, a document lost, a correction needed, no house, anything. Pathfinder will suggest possible solutions and explain the difference.</p>
+          <form id="dkForm" novalidate>
+            <div class="goalrow">
+              <input type="text" id="dkInput" placeholder="My college fees are too high and I need financial help…" autocomplete="off" />
+              <button class="micbtn" id="dkMicBtn" type="button" aria-label="Speak your problem"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
+              <button class="btn" type="submit">Suggest solutions</button>
+            </div>
+            <div class="err" id="dkError" role="alert"></div>
+          </form>
+          <div class="chips">
+            <button type="button" class="chip" data-dk="My college fees are too high and I need financial help">College fees too high</button>
+            <button type="button" class="chip" data-dk="I lost my certificate and need a copy">I lost my certificate</button>
+            <button type="button" class="chip" data-dk="I need to correct something in my government document">Correct a document</button>
+            <button type="button" class="chip" data-dk="I want to start a small business but don't know how">Start a business</button>
+            <button type="button" class="chip" data-dk="My family does not have a proper house">Housing help</button>
+            <button type="button" class="chip" data-dk="Someone cheated me online and took my money">I was cheated online</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY ROADMAPS -->
+      <section class="view" id="view-myplans">
+        <p class="eyebrow">History</p>
+        <h1>My roadmaps</h1>
+        <p class="tagline">Everything you have started, with your progress. Saved on this device — resume anytime.</p>
+        <div id="savedList"></div>
+        <div class="empty" id="savedEmpty">
+          <p style="margin:0 0 4px;font-weight:700;color:var(--text)">No roadmaps yet</p>
+          <p style="margin:0">Describe anything on the Dashboard and your roadmap will appear here.</p>
+        </div>
+      </section>
+
+      <!-- EXPLORE -->
+      <section class="view" id="view-explore">
+        <p class="eyebrow">Explore</p>
+        <h1>Find everything</h1>
+        <p class="tagline">Browse verified procedures by category, state, department or purpose. Categories help you explore — they never limit what you can ask.</p>
+        <div class="card">
+          <div class="field"><label for="exploreSearch">Search procedures, schemes, documents</label><input type="text" id="exploreSearch" placeholder="e.g. ration card, licence, pension…" autocomplete="off" /></div>
+          <div class="field"><label for="exploreState">State</label><select id="exploreState"><option value="">All India / any state</option></select></div>
+          <div class="field" style="margin-bottom:0"><label>Category</label><div class="seg" id="exploreCats"></div></div>
+        </div>
+        <div class="section-head"><h2>Popular verified procedures</h2></div>
+        <div id="explorePopular"></div>
+        <div class="section-head"><h2 id="exploreListTitle">All procedures</h2></div>
+        <div id="exploreList"></div>
+      </section>
+
+      <!-- SAVED -->
+      <section class="view" id="view-saved">
+        <p class="eyebrow">Saved</p>
+        <h1>Saved roadmaps</h1>
+        <p class="tagline">Your roadmaps, saved on this device only until you connect your own Supabase backend in Settings.</p>
+        <div id="savedListSaved"></div>
+        <div class="empty" id="savedEmptySaved">
+          <p style="margin:0 0 4px;font-weight:700;color:var(--text)">Nothing saved yet</p>
+          <p style="margin:0">Roadmaps you create are saved automatically on this device.</p>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <button class="btn btn-ghost btn-small" id="settingsBack" type="button">← Back</button>
+        <p class="eyebrow" style="margin-top:14px">Settings</p>
+        <h1>Settings · सेटिंग्स</h1>
+        <p class="tagline">Your account, language, notifications, AI mode, backend connection and privacy — all in one place. Everything here is saved on this device only.</p>
+
+        <div class="card" id="settingsAccount">
+          <h2>Account · खाता</h2>
+          <div id="authNeedBackend" class="warnbox" style="margin-bottom:12px"><b>Login switches on with your backend.</b> Pathfinder accounts are real Supabase accounts — there is no fake login. Connect your Supabase project in the <b>Backend</b> card below first (the setup SQL also creates the <b>profiles</b> table), then sign up / sign in here. If you connected earlier, re-run the setup SQL once — it adds the profiles table safely and deletes nothing.</div>
+          <div id="authSignedOut" style="display:none">
+            <p class="note" style="margin-top:0">Sign up or sign in with your Gmail / email. Use <b>Email me an OTP code</b> for a true one-time code sent to your real inbox, or <b>Continue with Google</b> for Google sign-in (the Google provider must be enabled once in your Supabase project → Authentication → Providers).</p>
+            <div class="field"><label for="authName">Your name (sign-up only)</label><input type="text" id="authName" placeholder="Your full name" autocomplete="name" /></div>
+            <div class="field"><label for="authEmail">Email (Gmail works)</label><input type="text" id="authEmail" placeholder="you@gmail.com" autocomplete="email" /></div>
+            <div class="field"><label for="authPass">Password</label><input type="password" id="authPass" placeholder="Your account password" autocomplete="current-password" /></div>
+            <div class="actions-row">
+              <button type="button" class="btn" id="authSignInBtn">Sign in</button>
+              <button type="button" class="btn btn-ghost" id="authSignUpBtn">Sign up</button>
+              <button type="button" class="btn btn-ghost" id="authGoogleBtn">Continue with Google</button>
+            </div>
+            <div class="divider"></div>
+            <div class="field"><label for="authOtp">Email OTP code</label>
+              <div style="display:flex;gap:10px;flex-wrap:wrap"><input type="text" id="authOtp" placeholder="Code from your email" autocomplete="one-time-code" style="flex:1;min-width:180px" /><button type="button" class="btn btn-ghost" id="authOtpVerifyBtn">Verify OTP</button></div>
+            </div>
+            <div class="actions-row">
+              <button type="button" class="btn btn-ghost" id="authOtpSendBtn">Email me an OTP code</button>
+              <button type="button" class="linkbtn" id="authResetBtn">Forgot password</button>
+            </div>
+          </div>
+          <div id="authSignedIn" style="display:none">
+            <p style="margin:0 0 4px;font-weight:700;font-size:1.05rem" id="authWho"></p>
+            <p class="note" style="margin:0 0 12px" id="authMeta"></p>
+            <div class="field"><label for="profileName">Display name (saved to your profile)</label>
+              <div style="display:flex;gap:10px;flex-wrap:wrap"><input type="text" id="profileName" placeholder="Your name" autocomplete="name" style="flex:1;min-width:180px" /><button type="button" class="btn btn-ghost" id="saveProfileNameBtn">Save name</button></div>
+            </div>
+            <div class="actions-row">
+              <button type="button" class="btn" id="authSyncBtn">Sync my roadmaps now</button>
+              <button type="button" class="btn btn-ghost" id="authSignOutBtn">Sign out</button>
+            </div>
+            <p class="note" style="margin:8px 0 0">Your profile — name, email, joined date, last active — is stored in your Supabase <b>profiles</b> table under your user id, and your roadmaps save under the same user id. Sign in on any device with the same account and they are there. Signing out keeps this device's copy on this device.</p>
+          </div>
+          <p class="note" id="authStatus" style="margin-top:10px"></p>
+        </div>
+
+        <div class="card" id="settingsNotifications">
+          <h2>Notifications · सूचनाएं</h2>
+          <p class="note" style="margin-top:0" id="notifPermText">Checking notification support…</p>
+          <div class="actions-row"><button type="button" class="btn" id="notifEnableBtn">Enable device notifications</button><button type="button" class="btn btn-ghost" id="notifTestBtn">Send test notification</button></div>
+          <div class="divider"></div>
+          <div class="field" style="margin-bottom:6px"><label>What notifies you</label>
+            <div class="actions-row" style="margin-top:0">
+              <button type="button" class="btn btn-ghost btn-small" id="notifInAppBtn" aria-pressed="true">In-app notifications (bell): On</button>
+              <button type="button" class="btn btn-ghost btn-small" id="notifDeadlineBtn" aria-pressed="true">Deadline alerts: On</button>
+              <button type="button" class="btn btn-ghost btn-small" id="notifReminderBtn" aria-pressed="true">Reminder alerts: On</button>
+            </div>
+          </div>
+          <p class="note" style="margin:0">Honest limits: Pathfinder has no server sending push messages. Notifications are created on this device from your own roadmaps. Device notifications appear only after you allow them above, and while Pathfinder is open or installed on this device — it checks for due deadlines and reminders when it opens and while it stays open. The bell at the top always shows your in-app notifications, with a count of unread ones.</p>
+        </div>
+
+        <div class="card">
+          <h2>Personalisation</h2>
+          <div class="field"><label for="setLang">Preferred language</label>
+            <select id="setLang">
+              <option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="bn">বাংলা (Bengali)</option><option value="hinglish">Hinglish</option>
+              <option value="ta">தமிழ் (Tamil) — coming soon</option><option value="te">తెలుగు (Telugu) — coming soon</option><option value="mr">मराठी (Marathi) — coming soon</option><option value="gu">ગુજરાતી (Gujarati) — coming soon</option><option value="kn">ಕನ್ನಡ (Kannada) — coming soon</option><option value="ml">മലയാളം (Malayalam) — coming soon</option><option value="or">ଓଡ଼ିଆ (Odia) — coming soon</option><option value="pa">ਪੰਜਾਬੀ (Punjabi) — coming soon</option><option value="as">অসমীয়া (Assamese) — coming soon</option><option value="ur">اردو (Urdu) — coming soon</option>
+            </select>
+            <p class="note" style="margin:6px 0 0">Search understands all of these inputs today; full UI translation is live for English, Hindi, Bengali and Hinglish.</p>
+          </div>
+          <div class="field"><label for="setState">My state</label><select id="setState"></select></div>
+          <div class="field"><label for="setStyle">Explanation style</label>
+            <select id="setStyle"><option value="simple">Simple language</option><option value="detailed">Detailed</option></select>
+          </div>
+          <div class="actions-row"><button type="button" class="btn btn-ghost" id="profileThemeBtn">Switch theme</button><button type="button" class="btn" id="savePrefsBtn">Save preferences</button></div>
+        </div>
+
+        <div class="card">
+          <h2>AI mode</h2>
+          <p class="note" style="margin-top:0" id="aiModeText">Built-in understanding is active. It works fully with no key. Optionally, paste your own Groq or Gemini key below to enable live AI understanding — the key stays on this device and is never sent anywhere except that provider.</p>
+          <div class="field"><label for="aiProvider">Provider</label><select id="aiProvider"><option value="">Built-in only (no key)</option><option value="groq">Groq (my own key)</option><option value="gemini">Gemini (my own key)</option></select></div>
+          <div class="field"><label for="aiKey">My API key (optional)</label><input type="password" id="aiKey" placeholder="Paste your own key — never share it in chat" autocomplete="off" /></div>
+          <div class="actions-row"><button type="button" class="btn btn-ghost" id="saveAiBtn">Save AI setting</button><button type="button" class="btn btn-ghost" id="clearAiBtn">Remove key</button></div>
+        </div>
+
+        <div class="card" id="settingsBackend">
+          <h2>Backend — Supabase (optional)</h2>
+          <p class="note" style="margin-top:0" id="backendStatus"><b>Backend not connected yet — data is on this device only.</b> Follow the 4 steps below once. Nothing is connected until the check passes — after that, roadmaps you create or update sync to your Supabase <b>roadmaps</b> table, and roadmaps stored there are pulled back onto this device. No key is built into the app — only the URL and key you paste here are used, and they stay on this device.</p>
+          <div class="field"><label for="sbUrl">Supabase Project URL</label><input type="url" id="sbUrl" placeholder="https://yourproject.supabase.co" autocomplete="off" /></div>
+          <div class="field"><label for="sbKey">Supabase Publishable key (starts sb_publishable_…)</label><input type="password" id="sbKey" placeholder="sb_publishable_…" autocomplete="off" /></div>
+          <div class="actions-row"><button type="button" class="btn" id="saveSbBtn">Save, connect &amp; sync</button></div>
+          <p class="note" id="sbTestResult" style="margin-top:8px"></p>
+          <div class="divider"></div>
+          <h3>One-time setup — do these 4 steps in order</h3>
+          <ol style="margin:6px 0 12px;padding-left:22px;line-height:1.65;font-size:.95rem">
+            <li><b>Step 1:</b> Tap <b>Copy setup SQL</b> below. The full SQL is also shown under the buttons — if copying ever fails, tap <b>Select all SQL</b>, long-press and copy it by hand, so you can see exactly what you copied.</li>
+            <li><b>Step 2:</b> Open <b>supabase.com</b> and open the project whose name/ref matches your Project URL above<span id="sbRefHint"></span> — <b>not</b> a different project (for example, not the StudySOS project).</li>
+            <li><b>Step 3:</b> In that project, open <b>SQL Editor → New query</b>, paste the SQL, and tap <b>Run</b>. It should finish with <b>“Success. No rows returned.”</b> If Supabase shows a red error instead, the SQL did not run — paste again and Run once more.</li>
+            <li><b>Step 4:</b> Come back here and tap <b>Save, connect &amp; sync</b>. The check now retries by itself for about 20 seconds, because the Supabase API can take a few seconds to see new tables.</li>
+          </ol>
+          <div class="actions-row"><button type="button" class="btn btn-ghost" id="copySqlBtn">Copy setup SQL</button><button type="button" class="btn btn-ghost" id="selectSqlBtn">Select all SQL</button></div>
+          <pre class="sqlbox" id="sbSqlView" style="margin-top:12px" aria-label="Supabase setup SQL"></pre>
+        </div>
+
+        <div class="card">
+          <h2>Privacy</h2>
+          <ul class="tight">
+            <li>Roadmaps, notes and progress are stored only in this browser on this device until you connect your own backend above.</li>
+            <li>When you sign in, your profile (name, email, joined date, last active) and your roadmaps are stored in your own Supabase project under your user id — visible only to your account.</li>
+            <li>Notifications are generated on this device from your own roadmaps. Pathfinder has no notification server and sends nothing anywhere to create them.</li>
+            <li>Pathfinder never collects Aadhaar numbers, bank details, OTPs or passwords.</li>
+            <li>Voice input, if you use it, is handled by your browser's speech service.</li>
+          </ul>
+          <div class="actions-row">
+            <button type="button" class="btn btn-danger-ghost" id="clearDataBtn">Delete all my saved data</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESSING -->
+      <section class="view" id="view-processing" aria-live="polite">
+        <div class="card">
+          <div class="proc-status"><span class="spin" aria-hidden="true"></span><span id="procStatus">Understanding what you need…</span></div>
+          <div class="progress-wrap" style="margin-top:16px"><div class="progress-bar" id="procBar" style="width:15%"></div></div>
+          <div style="height:16px"></div>
+          <div class="skel" style="height:22px;width:60%"></div><div style="height:12px"></div>
+          <div class="skel" style="height:14px;width:90%"></div><div style="height:8px"></div>
+          <div class="skel" style="height:14px;width:75%"></div><div style="height:20px"></div>
+          <div class="skel" style="height:64px;width:100%"></div><div style="height:12px"></div>
+          <div class="skel" style="height:64px;width:100%"></div>
+          <p class="note">Matching against verified procedures — nothing is invented.</p>
+        </div>
+      </section>
+
+      <!-- CLARIFY WIZARD -->
+      <section class="view" id="view-clarify">
+        <button class="btn btn-ghost btn-small" id="clarifyBack" type="button">← Back</button>
+        <div class="card" style="margin-top:12px">
+          <span class="verified" id="clarifyBadge"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="clarifyBadgeTxt">Matched to a verified procedure</span></span>
+          <h2 id="clarifyTitle" style="margin-top:10px"></h2>
+          <p class="note" id="clarifySub" style="margin-top:0"></p>
+          <div class="divider"></div>
+          <p class="note" id="clarifyProgress" style="margin-top:0"></p>
+          <div id="clarifyBody"></div>
+          <div class="err" id="clarifyError" role="alert"></div>
+        </div>
+      </section>
+
+      <!-- ROADMAP -->
+      <section class="view" id="view-roadmap">
+        <button class="btn btn-ghost btn-small" id="roadmapBack" type="button">← All roadmaps</button>
+        <div class="success-banner" id="successBanner" role="status" style="margin-top:12px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Your roadmap is ready and saved on this device. Progress autosaves as you go.</span></div>
+        <div id="roadmapContent" style="margin-top:12px"></div>
+      </section>
+    </main>
+
+    <aside class="sidepanel" aria-label="Deadlines and activity">
+      <div class="panel-card"><h3><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>Next deadline</h3><div id="rpDeadline"></div></div>
+      <div class="panel-card"><h3><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Your next task</h3><div id="rpDaily"></div></div>
+      <div class="panel-card"><h3><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Recent activity</h3><div id="rpActivity"></div></div>
+    </aside>
+  </div>
+
+  <button class="fab" id="fabNew" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New roadmap</button>
+  <nav class="bottomnav" aria-label="Main navigation">
+    <button type="button" data-nav="home" class="active"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</button>
+    <button type="button" data-nav="myplans"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>My Plans</button>
+    <button type="button" data-nav="explore"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>Explore</button>
+    <button type="button" data-nav="saved"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>Saved</button>
+    <button type="button" data-nav="settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
+  </nav>
+</div>
+
+<!-- Help modal -->
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-label="Help">
+  <div class="modal-card">
+    <h2>Help · मदद · সাহায্য</h2>
+    <h3>How Pathfinder works</h3>
+    <ul class="tight">
+      <li>Describe anything in your own words — English, Hindi, Bengali or Hinglish. Spelling mistakes are OK.</li>
+      <li>Answer a few questions one at a time. Everything is skippable.</li>
+      <li>Follow the numbered steps. Set each document's status and mark steps done; progress autosaves.</li>
+      <li><b>Notifications:</b> the bell (top right) shows alerts made on this device from your own roadmaps — deadlines and reminders you set. Turn device notifications on or off in Settings → Notifications.</li>
+      <li><b>Account:</b> after you connect your Supabase backend in Settings, you can sign up / sign in with email, an email OTP code, or Google — your profile and roadmaps then follow you across devices.</li>
+      <li>Stuck? Use <b>“Something went wrong”</b> on your roadmap, or ask the built-in assistant on the roadmap.</li>
+      <li><b>Verified</b> roadmaps link to official portals and show a last-verified date. <b>Not yet verified</b> roadmaps are honest general guides — always confirm on the official site.</li>
+    </ul>
+    <h3>Trust &amp; safety</h3>
+    <ul class="tight">
+      <li>Pathfinder never asks for your Aadhaar number, bank account, OTP or any password — and never submits anything for you.</li>
+      <li>Never pay anyone who calls or messages you first. Fees are paid only inside the official portal.</li>
+      <li>Your roadmaps are stored only in this browser on this device until you connect your own Supabase backend in Settings.</li>
+    </ul>
+    <h3>Official helplines</h3>
+    <ul class="tight">
+      <li>Cyber fraud: <b>1930</b> · National Consumer Helpline: <b>1915</b></li>
+      <li>Aadhaar (UIDAI): <b>1947</b> · Voter (ECI): <b>1950</b> · Passport Seva: <b>1800-258-1800</b></li>
+      <li>National Scholarship Portal: <b>0120-6619540</b> · Ayushman (PM-JAY): <b>14555</b> · PM-KISAN: <b>155261</b></li>
+    </ul>
+    <button class="btn btn-block" id="helpClose" type="button" style="margin-top:10px">Close</button>
+  </div>
+</div>
+
+<!-- Notifications modal -->
+<div class="modal" id="updatesModal" role="dialog" aria-modal="true" aria-label="Notifications">
+  <div class="modal-card">
+    <h2>Notifications · सूचनाएं</h2>
+    <p class="note">Made on this device from your own saved roadmaps — deadlines and reminders you set, and roadmaps you finish. Nothing here is invented, and nothing is sent to a server to create them.</p>
+    <div id="updatesList"></div>
+    <div class="actions-row" style="margin-top:10px"><button type="button" class="btn btn-ghost" id="notifMarkAllBtn">Mark all as read</button><button type="button" class="btn btn-ghost" id="notifSettingsBtn">Notification settings</button></div>
+    <button class="btn btn-block" id="updatesClose" type="button" style="margin-top:10px">Close</button>
+  </div>
+</div>
+
+<!-- Export modal -->
+<div class="modal" id="exportModal" role="dialog" aria-modal="true" aria-label="Export roadmap">
+  <div class="modal-card">
+    <h2>Export roadmap</h2>
+    <p class="note">Your full roadmap as clean text. Copy it, or use your browser menu → Print → “Save as PDF”.</p>
+    <pre id="exportText" style="white-space:pre-wrap;word-break:break-word;background:var(--surface2);border-radius:12px;padding:14px;font:inherit;font-size:.88rem;line-height:1.55;max-height:46vh;overflow:auto"></pre>
+    <div class="actions-row"><button type="button" class="btn" id="exportCopyBtn">Copy roadmap text</button><button type="button" class="btn btn-ghost" id="exportCloseBtn">Close</button></div>
+  </div>
+</div>
+
+<!-- Missing-document modal -->
+<div class="modal" id="docModal" role="dialog" aria-modal="true" aria-label="How to get this document">
+  <div class="modal-card" id="docModalCard"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div id="printSheet"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
